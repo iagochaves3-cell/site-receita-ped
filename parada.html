@@ -1201,19 +1201,6 @@ footer {
   .emergency-print-document .print-sources li { margin: 2px 0; overflow-wrap: anywhere; }
   .emergency-print-document .vital-table-scroll { overflow: visible !important; }
 }
-@media print {
-  html.print-compact .emergency-print-document { font: 7.5pt/1.2 Arial,sans-serif !important; }
-  html.print-compact .emergency-print-document .print-medications th:nth-child(3),html.print-compact .emergency-print-document .print-medications td:nth-child(3) { display: none !important; }
-  html.print-compact .emergency-print-document .selected-presentation-note,html.print-compact .emergency-print-document .selected-presentation-note * { font: inherit !important; border: 0 !important; padding: 0 !important; margin: 0 0 2px !important; }
-  html.print-compact .emergency-print-document th,html.print-compact .emergency-print-document td { padding: 2px 4px !important; }
-  html.print-compact .emergency-print-document h3 { font-size: 7.5pt !important; }
-  html.print-compact .emergency-print-document .print-medications th:nth-child(1) { width: 17%; }
-  html.print-compact .emergency-print-document .print-medications th:nth-child(2) { width: 25%; }
-  html.print-compact .emergency-print-document .print-medications th:nth-child(4) { width: 38%; }
-  html.print-compact .emergency-print-document .print-medications th:nth-child(5) { width: 20%; }
-  html.print-compact .emergency-print-document .print-drug-row td:nth-child(1) p,html.print-compact .emergency-print-document .print-drug-row td:nth-child(1) a,html.print-compact .emergency-print-document .print-drug-row td:nth-child(1) sup { display: none !important; }
-  html.print-compact .emergency-print-document details,html.print-compact .emergency-print-document .presentation-audit,html.print-compact .emergency-print-document .print-sources,html.print-compact .emergency-print-document h2:has(+ .print-sources),html.print-compact .emergency-print-document .volume-context { display: none !important; }
-}
 
 
   </style>
@@ -1230,9 +1217,6 @@ footer {
         <div class="hero__actions">
           <button class="print-button" id="btn-print-sheet" type="button">
             Imprimir folha
-          </button>
-          <button class="print-button" id="btn-print-compact" type="button" title="Imprime só o cálculo final do paciente confirmado: doses, volumes, preparo e alertas">
-            Imprimir resumo do paciente
           </button>
         </div>
       </div>
@@ -1324,7 +1308,7 @@ footer {
 
     <div id="locked-placeholder" class="empty-state" style="margin-top:12px; padding:28px 20px; border-radius:12px; border:1px dashed #a06a76; text-align:center;">
       <h2 style="margin:0 0 8px; font-size:20px;">Informe Peso e Idade e clique em "Confirmar paciente e liberar cálculos"</h2>
-      <p style="margin:0; font-size:14px;">Por segurança assistencial, o Resumo (Linha Zero), Via Aérea, Medicações (56 itens em 9 cenários) e Ventilação Mecânica são liberados imediatamente após a confirmação explícita dos dados antropométricos acima.</p>
+      <p style="margin:0; font-size:14px;">Por segurança assistencial, o Resumo (Linha Zero), Via Aérea, Medicações (55 itens em 9 cenários) e Ventilação Mecânica são liberados imediatamente após a confirmação explícita dos dados antropométricos acima.</p>
     </div>
 
     <section class="quick-section" id="resumo-calculado" aria-live="polite" style="display:none;"></section>
@@ -1336,7 +1320,7 @@ footer {
         <div>
           <div class="section-kicker">MEDICAÇÕES E INFUSÕES</div>
           <h2>Dose calculada + preparo rastreável</h2>
-          <p class="section-subcopy">56 itens clínicos em 9 cenários, com limites explícitos quando aplicáveis e fonte rastreável.</p>
+          <p class="section-subcopy">55 itens clínicos em 9 cenários, com limites explícitos quando aplicáveis e fonte rastreável.</p>
         </div>
         <label class="search-field">
           <span>Buscar</span>
@@ -1785,16 +1769,6 @@ footer {
                 stockPreparation: { amount: 4, amountUnit: "mg", finalVolume: 100, finalConcentrationLabel: "40 mcg/mL" },
                 warning: "Confirmar se o rótulo expressa norepinefrina base ou hemitartarato antes de aspirar e rotular a bolsa.",
             },
-            {
-                label: "Noradrenalina 1 mg/mL de base — solução concentrada 80 mcg/mL (somente acesso central)",
-                concentration: 1,
-                unit: "mg/mL",
-                origin: "registered_product",
-                stockPreparation: { amount: 4, amountUnit: "mg", finalVolume: 50, finalConcentrationLabel: "80 mcg/mL" },
-                infusionConcentration: 80,
-                dilution: "Adicionar 4 mg (4 mL de 1 mg/mL) e completar para 50 mL com diluente compatível → 80 mcg/mL (CREDD/CHQ, opção STRONG). Confirmar se o rótulo expressa base ou sal.",
-                warning: "Somente acesso central (CREDD/CHQ: \"Central Access\"). Vazões calculadas para 80 mcg/mL; não usar com a bolsa de 40 mcg/mL.",
-            },
         ],
         "adrenalina-infusao": [
             {
@@ -1803,16 +1777,6 @@ footer {
                 unit: "mg/mL",
                 origin: "registered_product",
                 stockPreparation: { amount: 1, amountUnit: "mg", finalVolume: 100, finalConcentrationLabel: "10 mcg/mL" },
-            },
-            {
-                label: "Adrenalina injetável 1 mg/mL — solução concentrada 120 mcg/mL (somente acesso central)",
-                concentration: 1,
-                unit: "mg/mL",
-                origin: "registered_product",
-                stockPreparation: { amount: 6, amountUnit: "mg", finalVolume: 50, finalConcentrationLabel: "120 mcg/mL" },
-                infusionConcentration: 120,
-                dilution: "Adicionar 6 mg (6 mL de 1 mg/mL) e completar para 50 mL com SF 0,9% ou SG 5% → 120 mcg/mL (CREDD/CHQ, opção STRONG).",
-                warning: "Somente acesso central (CREDD/CHQ: \"Central Access\"). Vazões calculadas para 120 mcg/mL; não usar com a bolsa de 10 mcg/mL.",
             },
         ],
         dobutamina: [
@@ -2096,12 +2060,12 @@ footer {
             { label: "Vancomicina FA 1.000 mg", strength: 1000, strengthUnit: "mg", containerLabel: "frasco-ampola", origin: "registered_product" },
         ],
     };
-    const calculateForPresentation = (item, weight, selectedIndex = 0, selectedDoseVariant, ageMonths) => {
+    const calculateForPresentation = (item, weight, selectedIndex = 0, selectedDoseVariant) => {
         const lines = item.doseVariants
             ? typeof selectedDoseVariant === "number" && item.doseVariants[selectedDoseVariant]
-                ? item.doseVariants[selectedDoseVariant].calculate(weight, ageMonths)
+                ? item.doseVariants[selectedDoseVariant].calculate(weight)
                 : []
-            : item.calculate(weight, ageMonths);
+            : item.calculate(weight);
         const options = presentationOptions[item.id];
         if (!options)
             return lines;
@@ -2127,13 +2091,6 @@ footer {
                 result.stockPreparationVolume = `${fmt(stockVolume, 3)} mL`;
                 result.stockPreparationContext = `Aspirar para preparar ${fmt(selected.stockPreparation.finalVolume, 3)} mL a ${selected.stockPreparation.finalConcentrationLabel}`;
                 result.stockPreparationReverse = `${fmt(stockVolume, 6)} mL × ${fmt(selected.concentration, 3)} ${selected.unit} ≈ ${fmt(selected.stockPreparation.amount, 6)} ${selected.stockPreparation.amountUnit}; completar para ${fmt(selected.stockPreparation.finalVolume, 3)} mL = ${selected.stockPreparation.finalConcentrationLabel}`;
-            }
-            if (selected.infusionConcentration && typeof line.ratePerKg === "number") {
-                const altRate = (line.ratePerKg * line.rateWeight / selected.infusionConcentration) * (line.ratePerMinute ? 60 : 1);
-                const altTime = line.ratePerMinute ? "min" : "h";
-                result.rate = `${fmt(altRate, 3)} mL/h`;
-                result.reverse = `${fmt(altRate, 6)} mL/h × ${fmt(selected.infusionConcentration, 3)} ${line.rateDoseUnit}/mL${line.ratePerMinute ? " ÷ 60" : ""} ÷ ${fmt(line.rateWeight, 6)} kg ≈ ${fmt(line.ratePerKg, 6)} ${line.rateDoseUnit}/kg/${altTime}; vazão exibida ≈ ${fmt(altRate, 3)} mL/h (solução ${fmt(selected.infusionConcentration, 3)} ${line.rateDoseUnit}/mL)`;
-                return result;
             }
             if (!Number.isFinite(line.doseAmount) || (line.doseAmount ?? 0) < 0)
                 return result;
@@ -2237,10 +2194,6 @@ footer {
             label: point.label,
             dose: `${fmt(point.perKg, 4)} ${doseUnit}/kg/${time}`,
             rate: `${fmt(rate, 3)} mL/h`,
-            ratePerKg: point.perKg,
-            rateWeight: weight,
-            rateDoseUnit: doseUnit,
-            ratePerMinute: Boolean(perMinute),
             reverse: `${fmt(rate, 6)} mL/h × ${fmt(concentration, 3)} ${doseUnit}/mL${perMinute ? " ÷ 60" : ""} ÷ ${fmt(weight, 6)} kg ≈ ${fmt(point.perKg, 6)} ${doseUnit}/kg/${time}; vazão exibida ≈ ${fmt(rate, 3)} mL/h`,
         };
     });
@@ -2393,35 +2346,6 @@ footer {
             },
         },
         {
-            id: "cardioversao-sincronizada",
-            category: "pcr",
-            name: "Cardioversão sincronizada",
-            context: "Taquiarritmia com pulso e comprometimento cardiopulmonar",
-            indication: "Taquiarritmia com pulso e comprometimento cardiopulmonar: alteração aguda da consciência, sinais de choque ou hipotensão. Sedar se necessário, sem atrasar a cardioversão.",
-            presentation: "Desfibrilador em modo sincronizado (SYNC).",
-            dilution: "Não se aplica.",
-            administration: "Iniciar com 0,5-1 J/kg; se ineficaz, aumentar para 2 J/kg.",
-            warning: "O PALS 2025 não define energia máxima para a cardioversão sincronizada. Esta folha aplica o mesmo teto do cartão de cardioversão, pela dose adulta do aparelho: bifásico conforme o fabricante (usual 200 J); monofásico 360 J.",
-            tags: ["cardioversão", "sincronizada", "TSV", "taquicardia", "choque elétrico"],
-            source: { label: "AHA/AAP PALS 2025 — taquiarritmia com pulso", href: "https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Accessible/Algorithm-PALS-Tachyarrhythmia-LngDscrp-250729-Ed.pdf" },
-            calculate: (weight) => {
-                const biphasicCap = 200;
-                const monophasicCap = 360;
-                const rows = [{ label: "Inicial 0,5 J/kg", perKg: 0.5 }, { label: "Inicial 1 J/kg", perKg: 1 }, { label: "Se ineficaz 2 J/kg", perKg: 2 }];
-                return rows.map((row) => {
-                    const raw = weight * row.perKg;
-                    const biphasic = Math.min(raw, biphasicCap);
-                    const monophasic = Math.min(raw, monophasicCap);
-                    const capped = raw > biphasicCap;
-                    return {
-                        label: row.label,
-                        dose: capped ? `Bifásico ${fmt(biphasic)} J · Monofásico ${fmt(monophasic)} J` : `${fmt(raw)} J`,
-                        reverse: `${fmt(weight, 6)} kg × ${fmt(row.perKg, 3)} J/kg ≈ ${fmt(raw, 6)} J` + (capped ? `; após teto: bifásico ${fmt(biphasic, 3)} J, monofásico ${fmt(monophasic, 3)} J` : `; energia exibida ≈ ${fmt(raw, 3)} J (${fmt(raw / weight, 6)} J/kg)`),
-                    };
-                });
-            },
-        },
-        {
             id: "cristaloide",
             category: "pcr",
             name: "Cristaloide isotônico",
@@ -2459,9 +2383,9 @@ footer {
             context: "Atenuação da resposta simpática, paciente selecionado",
             indication: "Analgesia e atenuação da resposta à laringoscopia quando a hemodinâmica permite. Não é o agente de indução isolado.",
             presentation: "50 mcg/mL.",
-            dilution: "Para 10 mcg/mL: 4 mL (200 mcg) + 16 mL de SF → 20 mL. Rotular concentração e dose total. Acima de 100 kg, preparar uma 2ª seringa igual.",
+            dilution: "Para 10 mcg/mL: 2 mL (100 mcg) + 8 mL de SF → 10 mL. Rotular concentração e dose total.",
             administration: "1-2 mcg/kg IV, lentamente, antes do indutor conforme protocolo.",
-            warning: "Push rápido ou dose alta pode causar rigidez de parede torácica, apneia, bradicardia e hipotensão. Off label abaixo de 2 anos: a bula (DailyMed) não estabelece segurança e eficácia nessa faixa. A bula não define dose máxima; em obesidade, definir o peso de cálculo conforme o protocolo do serviço.",
+            warning: "Push rápido ou dose alta pode causar rigidez de parede torácica, apneia, bradicardia e hipotensão.",
             tags: ["IOT", "fentanil", "analgesia", "opioide"],
             source: { label: "SCCM PANDEM 2022", href: "https://pubmed.ncbi.nlm.nih.gov/35119438/" },
             calculate: (weight) => bolus({
@@ -2482,7 +2406,7 @@ footer {
             presentation: "Dose calculada em mg. A fotografia CMED atual localiza escetamina 50 mg/mL, não uma apresentação automaticamente intercambiável de cetamina racêmica.",
             dilution: "Conversão para mL bloqueada até conciliar princípio ativo, concentração e bula do produto disponível. Não substituir cetamina por escetamina por equivalência presumida.",
             administration: "1-2 mg/kg IV. Ajustar para baixo no choque profundo.",
-            warning: "Pode causar hipotensão em choque descompensado, além de apneia, laringoespasmo e hipersalivação. Off label abaixo de 16 anos: a bula do Ketalar (DailyMed) não estabelece segurança e eficácia nessa faixa. A bula não define dose máxima; em obesidade, definir o peso de cálculo conforme o protocolo do serviço.",
+            warning: "Pode causar hipotensão em choque descompensado, além de apneia, laringoespasmo e hipersalivação.",
             tags: ["IOT", "cetamina", "indução", "broncoespasmo"],
             source: { label: "SCCM PANDEM 2022", href: "https://pubmed.ncbi.nlm.nih.gov/35119438/" },
             calculate: (weight) => doseOnlyBolus({
@@ -2501,7 +2425,7 @@ footer {
             presentation: "2 mg/mL.",
             dilution: "Não diluir rotineiramente.",
             administration: "0,3 mg/kg IV.",
-            warning: "Mioclonias e supressão adrenal transitória. A SSC pediátrica 2026 sugere evitar etomidato na intubação de crianças com sepse/choque séptico. Off label abaixo de 10 anos: a bula do fabricante não estabelece dose de indução nessa faixa e não recomenda o uso.",
+            warning: "Mioclonias e supressão adrenal transitória. A SSC pediátrica 2026 sugere evitar etomidato na intubação de crianças com sepse/choque séptico. Uso pediátrico para RSI pode ser off-label conforme o fabricante.",
             tags: ["IOT", "etomidato", "indução"],
             source: { label: "DailyMed — etomidate", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=75467058-da52-48fa-8d4e-e1025ec7d461" },
             calculate: (weight) => bolus({ weight, points: [{ label: "Dose", perKg: 0.3 }], concentration: 2, doseUnit: "mg" }),
@@ -2515,7 +2439,7 @@ footer {
             presentation: "10 mg/mL (1%).",
             dilution: "Não diluir; técnica asséptica rigorosa e descarte conforme fabricante.",
             administration: "1-2 mg/kg IV, titulado. Doses menores em instabilidade.",
-            warning: "Hipotensão e depressão respiratória. Não usar a recomendação do Excel de iniciar lactente com 3 mg/kg; infusão prolongada em TCE pediátrico grave não é recomendada. Off label para indução abaixo de 3 anos: a bula do Diprivan (DailyMed) não recomenda. A bula não define dose máxima; em obesidade, definir o peso de cálculo conforme o protocolo do serviço.",
+            warning: "Hipotensão e depressão respiratória. Não usar a recomendação do Excel de iniciar lactente com 3 mg/kg; infusão prolongada em TCE pediátrico grave não é recomendada.",
             tags: ["IOT", "propofol", "indução", "hipotensão"],
             source: { label: "Brain Trauma Foundation", href: "https://braintrauma.org/coma/guidelines/pediatric" },
             calculate: (weight) => bolus({ weight, points: [{ label: "Dose baixa", perKg: 1 }, { label: "Dose alta", perKg: 2 }], concentration: 10, doseUnit: "mg" }),
@@ -2529,7 +2453,7 @@ footer {
             presentation: "10 mg/mL.",
             dilution: "Bolus: não diluir. Para infusão contínua, usar preparação separada a 1 mg/mL; nunca calcular essa infusão como 10 mg/mL.",
             administration: "1,2 mg/kg IV para sequência rápida.",
-            warning: "Paralisia não seda nem trata dor. Planejar sedoanalgesia pós-IOT antes de administrar. Off label em pediatria: a bula do fabricante não recomenda rocurônio para sequência rápida em pacientes pediátricos.",
+            warning: "Paralisia não seda nem trata dor. Planejar sedoanalgesia pós-IOT antes de administrar. RSI pediátrica pode ser off-label na bula do fabricante.",
             tags: ["IOT", "rocurônio", "bloqueador neuromuscular", "RSI"],
             source: { label: "DailyMed — rocuronium", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a54a79f7-5207-43d8-a139-7d57557caa50" },
             calculate: (weight) => bolus({ weight, points: [{ label: "Dose RSI", perKg: 1.2 }], concentration: 10, doseUnit: "mg" }),
@@ -2542,7 +2466,7 @@ footer {
             indication: "Bloqueio de início rápido quando a curta duração oferece vantagem e não há risco de hipercalemia, miopatia ou hipertermia maligna.",
             presentation: "Cloreto de suxametônio: frasco-ampola em pó de 100 mg ou 500 mg; seletor libera 20 mg/mL somente após preparo validado.",
             dilution: "Reconstituir estritamente conforme a bula do produto disponível. A conversão em mL vale apenas após confirmar e rotular a concentração final de 20 mg/mL documentada no catálogo anexado.",
-            administration: "Selecione explicitamente abaixo a faixa clínica aplicável; a folha exibirá apenas uma dose (1 ou 2 mg/kg IV). Teto conservador desta folha: 150 mg; a bula define 150 mg apenas para a via IM e não define máximo IV.",
+            administration: "Selecione explicitamente abaixo a faixa clínica aplicável; a folha exibirá apenas uma dose (1 ou 2 mg/kg IV). Máximo usual 150 mg.",
             warning: "Evitar em doença neuromuscular, denervação, queimadura/esmagamento após 24-48 h, hipercalemia ou história de hipertermia maligna. Pode causar bradicardia/asistolia pediátrica.",
             tags: ["succinilcolina", "suxametônio", "IOT", "bloqueador neuromuscular", "hipercalemia"],
             level: "specialist",
@@ -2577,12 +2501,12 @@ footer {
             name: "Noradrenalina",
             context: "Choque vasoplégico / distributivo",
             indication: "Vasoativo de primeira linha possível no choque séptico refratário a fluidos, sobretudo no fenótipo vasoplégico.",
-            presentation: "Exemplo calculado: solução final 40 mcg/mL. Opção concentrada 80 mcg/mL (somente acesso central; CREDD/CHQ) no seletor de apresentação.",
+            presentation: "Exemplo calculado: solução final 40 mcg/mL.",
             dilution: "Adicionar 4 mg e completar para 100 mL com diluente compatível → 40 mcg/mL. Confirmar se o rótulo expressa base ou sal.",
-            administration: "0,05-1 mcg/kg/min, titular à perfusão e pressão-alvo (a CREDD usa até 0,8 mcg/kg/min; a QPEC Sepsis inicia em 0,1 mcg/kg/min). Preferir acesso central; pode iniciar perifericamente com vigilância estrita enquanto se obtém acesso definitivo.",
-            warning: "Concentrações institucionais variam. Se a bolsa não corresponder à apresentação selecionada (40 ou 80 mcg/mL), descarte as vazões exibidas e recalcule. Off label em pediatria: a bula da norepinefrina (DailyMed) não estabelece segurança e eficácia em pacientes pediátricos.",
+            administration: "0,05-1 mcg/kg/min, titular à perfusão e pressão-alvo. Preferir acesso central; pode iniciar perifericamente com vigilância estrita enquanto se obtém acesso definitivo.",
+            warning: "Concentrações institucionais variam. Se a bolsa não for 40 mcg/mL, descarte as vazões exibidas e recalcule.",
             tags: ["choque", "noradrenalina", "vasopressor", "sepse"],
-            source: { label: "Children's Health Queensland — QPEC Sepsis (CHQ-GDL-60010 v4.0) e CREDD", href: "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0022/170095/sepsis-recognition-ed-management.pdf" },
+            source: starship,
             calculate: (weight) => infusion({ weight, points: [{ label: "Inicial", perKg: 0.05 }, { label: "Alvo intermediário", perKg: 0.1 }, { label: "Alta", perKg: 1 }], concentration: 40, doseUnit: "mcg", perMinute: true }),
         },
         {
@@ -2591,12 +2515,12 @@ footer {
             name: "Adrenalina — infusão",
             context: "Choque com baixo débito / disfunção miocárdica",
             indication: "Vasoativo de primeira linha possível no choque séptico refratário a fluidos, especialmente quando predomina baixo débito; também em hipotensão pós-PCR selecionada.",
-            presentation: "Exemplo calculado: solução final 10 mcg/mL. Opção concentrada 120 mcg/mL (somente acesso central; CREDD/CHQ) no seletor de apresentação.",
+            presentation: "Exemplo calculado: solução final 10 mcg/mL.",
             dilution: "Adicionar 1 mg e completar para 100 mL com SF 0,9% ou diluente institucional → 10 mcg/mL.",
-            administration: "0,05-1 mcg/kg/min, titular (a CREDD usa até 0,8 mcg/kg/min). Iniciar na faixa baixa e reavaliar lactato, perfusão, glicemia, ritmo e pressão. Acima de 0,5 mcg/kg/min, somente com UTI (QPEC Sepsis CHQ-GDL-60010).",
-            warning: "Não confundir com a solução de PCR 0,1 mg/mL (100 mcg/mL): a bolsa-padrão desta folha (10 mcg/mL) é 10 vezes menos concentrada que ela; a opção concentrada (120 mcg/mL) é 1,2 vez mais concentrada que a solução de PCR. Off label em pediatria no choque séptico: a bula da epinefrina (FDA, Adrenalin, rev. 06/2026) não estabelece segurança e eficácia nessa indicação em pacientes pediátricos.",
+            administration: "0,05-1 mcg/kg/min, titular. Iniciar na faixa baixa e reavaliar lactato, perfusão, glicemia, ritmo e pressão.",
+            warning: "Não confundir com a solução de PCR 0,1 mg/mL; a bolsa da infusão deste exemplo é 10 vezes menos concentrada.",
             tags: ["choque", "adrenalina", "epinefrina", "inotrópico"],
-            source: { label: "Children's Health Queensland — QPEC Sepsis (CHQ-GDL-60010 v4.0) e CREDD", href: "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0022/170095/sepsis-recognition-ed-management.pdf" },
+            source: starship,
             calculate: (weight) => infusion({ weight, points: [{ label: "Inicial", perKg: 0.05 }, { label: "Alvo intermediário", perKg: 0.1 }, { label: "Alta", perKg: 1 }], concentration: 10, doseUnit: "mcg", perMinute: true }),
         },
         {
@@ -2608,9 +2532,9 @@ footer {
             presentation: "Exemplo calculado: solução final 2.500 mcg/mL (2,5 mg/mL).",
             dilution: "Adicionar 250 mg e completar para 100 mL → 2,5 mg/mL. Proteger e checar compatibilidade conforme protocolo.",
             administration: "2-20 mcg/kg/min, titulada.",
-            warning: "Pode piorar hipotensão e causar taquiarritmia. Em choque vasoplégico, frequentemente exige vasopressor associado. Off label em pediatria: a bula da dobutamina (DailyMed) informa que segurança e eficácia em pacientes pediátricos não foram estudadas.",
+            warning: "Pode piorar hipotensão e causar taquiarritmia. Em choque vasoplégico, frequentemente exige vasopressor associado.",
             tags: ["dobutamina", "baixo débito", "inotrópico"],
-            source: { label: "Children's Health Queensland — CREDD", href: "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0030/180786/childrens-resuscitation-emergency-drug-dosage-26kg.pdf" },
+            source: starship,
             calculate: (weight) => infusion({ weight, points: [{ label: "Inicial", perKg: 2 }, { label: "Usual", perKg: 5 }, { label: "Alta", perKg: 20 }], concentration: 2500, doseUnit: "mcg", perMinute: true }),
         },
         {
@@ -2621,8 +2545,8 @@ footer {
             indication: "Inodilatador em disfunção miocárdica ou pós-operatório cardíaco selecionado, com monitorização intensiva.",
             presentation: "Exemplo calculado: solução final 200 mcg/mL.",
             dilution: "Adicionar 20 mg e completar para 100 mL → 200 mcg/mL. Adequar ao padrão institucional.",
-            administration: "0,25-0,75 mcg/kg/min. Omitir bolus na instabilidade hemodinâmica. Ataque pediátrico descrito no RCM do Reino Unido (milrinona 1 mg/mL, Wockhardt): 50-75 mcg/kg em 30-60 min; manutenção 0,25-0,75 mcg/kg/min.",
-            warning: "Hipotensão e arritmia; ajustar na disfunção renal. Não usar vazão desta folha se a bolsa tiver 100 mcg/mL. Off label em pediatria: a bula da milrinona (DailyMed) não estabelece segurança e eficácia em pacientes pediátricos.",
+            administration: "0,25-0,75 mcg/kg/min. Omitir bolus na instabilidade hemodinâmica.",
+            warning: "Hipotensão e arritmia; ajustar na disfunção renal. Não usar vazão desta folha se a bolsa tiver 100 mcg/mL.",
             tags: ["milrinona", "inodilatador", "baixo débito"],
             level: "specialist",
             source: { label: "DailyMed — milrinone", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88f78780-399f-4780-be19-205739db1682" },
@@ -2652,7 +2576,7 @@ footer {
             presentation: "Exemplo calculado: solução final 5 mcg/mL.",
             dilution: "Adicionar 500 mcg e completar para 100 mL com SF 0,9% → 5 mcg/mL. Para seringa menor, manter a mesma razão e rotular.",
             administration: "0,5-5 mcg/kg/h, titulada à resposta e ao contexto clínico.",
-            warning: "A unidade é mcg/kg/HORA. O Excel misturava minuto e hora, com potencial erro de 60x. Vigiar apneia, rigidez, íleo e tolerância. Off label: a bula da fentanila (Pfizer, rev. 6/2026) não estabelece uso abaixo de 2 anos nem define infusão contínua para sedação em UTI.",
+            warning: "A unidade é mcg/kg/HORA. O Excel misturava minuto e hora, com potencial erro de 60x. Vigiar apneia, rigidez, íleo e tolerância.",
             tags: ["fentanil", "sedação", "analgesia", "pós-IOT", "infusão"],
             source: pandem,
             calculate: (weight) => infusion({ weight, points: [{ label: "Inicial", perKg: 0.5 }, { label: "Usual", perKg: 1 }, { label: "Alta", perKg: 5 }], concentration: 5, doseUnit: "mcg" }),
@@ -2666,7 +2590,7 @@ footer {
             presentation: "Exemplo calculado: solução final 1 mg/mL.",
             dilution: "Adicionar 100 mg e completar para 100 mL com SF 0,9% → 1 mg/mL. Utilizar preparação padronizada do serviço.",
             administration: "0,01-0,05 mg/kg/h, titulada.",
-            warning: "Acúmulo de metabólitos na disfunção renal; hipotensão e liberação de histamina. Reduzir em instabilidade e associar monitorização respiratória. Off label em pediatria: a bula da morfina injetável (Hospira, rev. 12/2025) não estabelece segurança e eficácia abaixo de 18 anos.",
+            warning: "Acúmulo de metabólitos na disfunção renal; hipotensão e liberação de histamina. Reduzir em instabilidade e associar monitorização respiratória.",
             tags: ["morfina", "analgesia", "sedação", "infusão"],
             source: pandem,
             calculate: (weight) => infusion({ weight, points: [{ label: "Inicial", perKg: 0.01 }, { label: "Usual", perKg: 0.02 }, { label: "Alta", perKg: 0.05 }], concentration: 1, doseUnit: "mg" }),
@@ -2694,7 +2618,7 @@ footer {
             presentation: "Exemplo calculado: solução final 4 mcg/mL.",
             dilution: "Adicionar 400 mcg e completar para 100 mL com SF 0,9% → 4 mcg/mL.",
             administration: "0,2-1,4 mcg/kg/h. Evitar bolus de rotina; titular gradualmente.",
-            warning: "Bradicardia e hipotensão, sobretudo com bolus ou hipovolemia. O bolus rápido descrito no Excel foi removido. Off label: a bula do Precedex (rev. 5/2026) aprova em pediatria apenas a sedação de procedimento em não intubados (1 mês a <18 anos); sedação em UTI pediátrica não estabelecida.",
+            warning: "Bradicardia e hipotensão, sobretudo com bolus ou hipovolemia. O bolus rápido descrito no Excel foi removido.",
             tags: ["dexmedetomidina", "sedação", "desmame", "infusão"],
             source: pandem,
             calculate: (weight) => infusion({ weight, points: [{ label: "Inicial", perKg: 0.2 }, { label: "Usual", perKg: 0.5 }, { label: "Alta", perKg: 1.4 }], concentration: 4, doseUnit: "mcg" }),
@@ -2708,7 +2632,7 @@ footer {
             presentation: "Exemplo calculado: solução final 2 mg/mL.",
             dilution: "Adicionar 200 mg e completar para 100 mL com SF 0,9% → 2 mg/mL.",
             administration: "0,5-2 mg/kg/h, titulada.",
-            warning: "Não é hemodinamicamente neutra no choque catecolamina-depletado. Vigiar secreções, hipertensão, taquicardia e fenômenos de emergência. Off label abaixo de 16 anos: a bula do Ketalar (FDA, rev. 03/2026) não estabelece segurança e eficácia nessa faixa.",
+            warning: "Não é hemodinamicamente neutra no choque catecolamina-depletado. Vigiar secreções, hipertensão, taquicardia e fenômenos de emergência.",
             tags: ["cetamina", "sedação", "analgesia", "broncoespasmo", "infusão"],
             source: pandem,
             calculate: (weight) => infusion({ weight, points: [{ label: "Inicial", perKg: 0.5 }, { label: "Usual", perKg: 1 }, { label: "Alta", perKg: 2 }], concentration: 2, doseUnit: "mg" }),
@@ -2748,17 +2672,16 @@ footer {
             category: "neuro",
             name: "Midazolam — crise convulsiva",
             context: "Primeira linha benzodiazepínica",
-            indication: "Crise convulsiva com duração ≥5 min ou crises seriadas sem recuperação. Escolher uma via; não somar as doses das linhas.",
+            indication: "Crise convulsiva com duração ≥5 min ou crises seriadas sem recuperação. Escolher uma via; não somar as doses das duas linhas.",
             presentation: "Midazolam injetável 5 mg/mL para IV e IN/IM; 1 mg/mL selecionável somente para a linha IV.",
             dilution: "IV: pode diluir para medida precisa. IN é uso off-label: usar 5 mg/mL, dividir o volume entre as narinas e confirmar protocolo/dispositivo do serviço.",
-            administration: "IV 0,1 mg/kg (máx. 4 mg), IN/bucal 0,3 mg/kg (máx. 10 mg; off label) ou IM 0,2 mg/kg (máx. 10 mg), conforme CHOP. Reavaliar respiração e glicemia imediatamente.",
+            administration: "IV 0,1 mg/kg (máx. 4 mg) ou IN/IM 0,2 mg/kg (máx. 10 mg). Reavaliar respiração e glicemia imediatamente.",
             warning: "Depressão respiratória é previsível, mas subtratar estado de mal também é perigoso. Preparar ventilação; limitar benzodiazepínicos antes da segunda linha.",
             tags: ["midazolam", "convulsão", "estado de mal", "intranasal", "benzodiazepínico"],
             source: chopStatus,
             calculate: (weight) => [
                 ...bolus({ weight, points: [{ label: "IV", perKg: 0.1, max: 4 }], concentration: 5, doseUnit: "mg" }),
-                ...bolus({ weight, points: [{ label: "IN/bucal (off label)", perKg: 0.3, max: 10 }], concentration: 5, doseUnit: "mg" }),
-                ...bolus({ weight, points: [{ label: "IM", perKg: 0.2, max: 10 }], concentration: 5, doseUnit: "mg" }),
+                ...bolus({ weight, points: [{ label: "IN ou IM", perKg: 0.2, max: 10 }], concentration: 5, doseUnit: "mg" }),
             ],
         },
         {
@@ -2788,11 +2711,11 @@ footer {
             indication: "Estado de mal estabelecido após benzodiazepínico adequado. Escolher uma opção de segunda linha conforme etiologia e paciente.",
             presentation: "Exemplo: 100 mg/mL (500 mg/5 mL).",
             dilution: "Diluir a dose em SF 0,9% ou SG 5% para volume compatível com administração; usar concentração/tempo institucionais.",
-            administration: "60 mg/kg IV; máximo 4.500 mg, usualmente em 10-15 min conforme protocolo. Abaixo de 2 meses: 50 mg/kg (CHOP), aplicado no cálculo pela idade confirmada.",
+            administration: "60 mg/kg IV; máximo 4.500 mg, usualmente em 10-15 min conforme protocolo.",
             warning: "Ajuste renal é relevante para manutenção, mas não deve atrasar a carga tempo-crítica; vigiar agitação e sonolência.",
             tags: ["levetiracetam", "convulsão", "estado de mal", "segunda linha"],
             source: chopStatus,
-            calculate: (weight, ageMonths) => bolus({ weight, points: [typeof ageMonths === "number" && ageMonths < 2 ? { label: "Ataque (< 2 meses)", perKg: 50, max: 4500 } : { label: "Ataque", perKg: 60, max: 4500 }], concentration: 100, doseUnit: "mg" }),
+            calculate: (weight) => bolus({ weight, points: [{ label: "Ataque", perKg: 60, max: 4500 }], concentration: 100, doseUnit: "mg" }),
         },
         {
             id: "fosfenitoina",
@@ -2802,7 +2725,7 @@ footer {
             indication: "Opção de segunda linha, especialmente quando não há contraindicação cardíaca e interação farmacológica é aceitável.",
             presentation: "Fosfenitoína injetável 50 mg PE/mL documentada no catálogo anexado; confirmar produto e rótulo.",
             dilution: "Selecionar 50 mg PE/mL somente após identificar produto e bula válidos; seguir compatibilidade e protocolo e rotular em mg PE, não em mg de fosfenitoína.",
-            administration: "20 mg PE/kg IV/IM; máximo 1.500 mg PE. Velocidade IV máxima em criança: 2 mg PE/kg/min ou 150 mg PE/min, o que for mais lento (bula Cerebyx). Monitorização contínua de ECG e pressão.",
+            administration: "20 mg PE/kg IV/IM; máximo 1.500 mg PE. Monitorização contínua de ECG e pressão.",
             warning: "Não confundir mg PE com massa de fosfenitoína. Reduzir velocidade em instabilidade e distúrbio de condução.",
             tags: ["fosfenitoína", "fenitoína", "convulsão", "mg PE"],
             source: chopStatus,
@@ -2821,7 +2744,7 @@ footer {
             indication: "Segunda linha no estado de mal, considerando arritmia, hipotensão e interações.",
             presentation: "50 mg/mL.",
             dilution: "Diluir somente em SF 0,9%; usar filtro e administrar logo após preparo. Incompatível com soluções glicosadas.",
-            administration: "20 mg/kg IV; máximo 1.000 mg (teto desta folha; a CHOP usa 1.500 mg). Não exceder 1 mg/kg/min em criança nem 50 mg/min em qualquer peso (bula: 1-3 mg/kg/min ou 50 mg/min, o que for mais lento), com ECG e pressão contínuos.",
+            administration: "20 mg/kg IV; máximo 1.000 mg. Não exceder 1 mg/kg/min em criança, com ECG e pressão contínuos.",
             warning: "Extravasamento pode causar lesão grave. Não usar em determinadas intoxicações por bloqueadores de canal de sódio sem especialista.",
             tags: ["fenitoína", "convulsão", "estado de mal", "segunda linha"],
             source: chopStatus,
@@ -2855,7 +2778,7 @@ footer {
             indication: "Estado de mal, especialmente em contexto neonatal conforme protocolo e etiologia.",
             presentation: "Exemplo calculado: 100 mg/mL; apresentações variam.",
             dilution: "Diluir para administração controlada conforme protocolo e compatibilidade do produto disponível.",
-            administration: "20 mg/kg IV; máximo 1.000 mg (teto desta folha; a CHOP usa 2.000 mg). Administrar lentamente (até 1 mg/kg/min, sem passar de 30 mg/min — CHOP), com monitorização cardiorrespiratória.",
+            administration: "20 mg/kg IV; máximo 1.000 mg. Administrar lentamente, com monitorização cardiorrespiratória.",
             warning: "Depressão respiratória e hipotensão são aditivas aos benzodiazepínicos; preparar suporte ventilatório.",
             tags: ["fenobarbital", "convulsão", "neonato", "estado de mal"],
             source: chopStatus,
@@ -2917,7 +2840,7 @@ footer {
             indication: "Broncoespasmo; preferir aerossol dosimetrado com espaçador quando a criança coopera e a gravidade permite.",
             presentation: "100 mcg por jato, com espaçador adequado.",
             dilution: "Não se aplica. Administrar um jato por vez no espaçador, com técnica correta.",
-            administration: "4-10 jatos, repetir a cada 20 min nas primeiras 3 doses conforme gravidade e protocolo. CHOP (rev. mai/2026), por peso: 5-10 kg 4 jatos; >10-20 kg 6 jatos; >20 kg 8 jatos, a cada 20 min × 3 se necessário.",
+            administration: "4-10 jatos, repetir a cada 20 min nas primeiras 3 doses conforme gravidade e protocolo.",
             warning: "Reavaliar trabalho respiratório, entrada de ar, fala, consciência e saturação — sibilância reduzida pode significar pior fluxo, não melhora.",
             tags: ["salbutamol", "asma", "aerossol", "broncoespasmo", "espaçador"],
             source: chopAsthma,
@@ -2933,17 +2856,11 @@ footer {
             indication: "Exacerbação com necessidade de nebulização, oxigênio ou quando a técnica com espaçador é inviável.",
             presentation: "Exemplo calculado: solução 5 mg/mL; confirmar frasco.",
             dilution: "Aspirar o volume calculado e completar com SF 0,9% para o volume operacional do nebulizador.",
-            administration: "CHOP (rev. mai/2026), dose fixa por faixa de peso: 5-10 kg 2,5 mg; >10-20 kg 3,75 mg; >20 kg 5 mg (solução 5 mg/mL: 0,5; 0,75; 1 mL). Repetir a cada 20 min nas primeiras 3 doses conforme resposta. A CHOP não define faixa abaixo de 5 kg.",
+            administration: "0,15 mg/kg por dose; mínimo 2,5 mg, máximo 5 mg. Repetir a cada 20 min nas primeiras 3 doses conforme resposta.",
             warning: "Monitorizar taquicardia, tremor, hipocalemia e lactato. Não interpretar hiperlactatemia por beta-agonista automaticamente como piora do choque.",
             tags: ["salbutamol", "asma", "nebulização", "broncoespasmo"],
             source: chopAsthma,
-            calculate: (weight) => {
-                if (weight < 5)
-                    return [{ label: "Abaixo de 5 kg", dose: "Sem faixa na fonte", reverse: "A CHOP define doses a partir de 5 kg; dose não calculada — definir com especialista ou protocolo do serviço." }];
-                const dose = weight <= 10 ? 2.5 : weight <= 20 ? 3.75 : 5;
-                const volume = dose / 5;
-                return [{ label: weight <= 10 ? "Dose 5-10 kg" : weight <= 20 ? "Dose >10-20 kg" : "Dose >20 kg", dose: `${fmt(dose)} mg`, doseAmount: dose, volume: `${fmt(volume)} mL`, reverse: `${fmt(dose, 6)} mg ÷ 5 mg/mL ≈ ${fmt(volume, 6)} mL; volume exibido ≈ ${fmt(volume, 3)} mL (faixa CHOP para ${fmt(weight)} kg)` }];
-            },
+            calculate: (weight) => bolus({ weight, points: [{ label: "Dose", perKg: 0.15, min: 2.5, max: 5 }], concentration: 5, doseUnit: "mg" }),
         },
         {
             id: "salbutamol-continuo",
@@ -2953,14 +2870,14 @@ footer {
             indication: "Obstrução grave com resposta insuficiente a doses intermitentes, em ambiente monitorizado e com escalonamento simultâneo.",
             presentation: "Dose horária por faixa de peso; a vazão depende do sistema de nebulização e da concentração preparada.",
             dilution: "Preparar com farmácia/fisioterapia conforme nebulizador e fluxo do serviço. Rotular mg total, volume final e mg/mL.",
-            administration: "CHOP: até 10 kg 7,5 mg/h; >10-20 kg 11,25 mg/h; >20 kg 15 mg/h (a CHOP não define faixa abaixo de 5 kg).",
+            administration: "CHOP: <10 kg 7,5 mg/h; 10-20 kg 11,25 mg/h; >20 kg 15 mg/h.",
             warning: "Não converter mg/h em mL/h sem conhecer a concentração final e o dispositivo. Monitorizar potássio, glicemia, lactato e ritmo.",
             tags: ["salbutamol", "asma grave", "contínuo", "nebulização"],
             level: "specialist",
             source: chopAsthma,
             calculate: (weight) => {
-                const dose = weight <= 10 ? 7.5 : weight <= 20 ? 11.25 : 15;
-                return [{ label: "Dose horária", dose: `${fmt(dose)} mg/h`, reverse: `Faixa CHOP para ${fmt(weight)} kg: ${weight <= 10 ? "até 10 kg" : weight <= 20 ? ">10-20 kg" : ">20 kg"}` }];
+                const dose = weight < 10 ? 7.5 : weight <= 20 ? 11.25 : 15;
+                return [{ label: "Dose horária", dose: `${fmt(dose)} mg/h`, reverse: `Faixa CHOP para ${fmt(weight)} kg: ${weight < 10 ? "<10 kg" : weight <= 20 ? "10-20 kg" : ">20 kg"}` }];
             },
         },
         {
@@ -2974,7 +2891,7 @@ footer {
             administration: "<20 kg: 250 mcg (1 mL); ≥20 kg: 500 mcg (2 mL), a cada 20 min por 3 doses.",
             warning: "Evitar contato do aerossol com os olhos — cuidado em glaucoma. Benefício é maior na fase inicial grave.",
             tags: ["ipratrópio", "asma", "anticolinérgico", "nebulização"],
-            source: { label: "Protocolo do serviço (sem fonte externa); comparar com CHOP Asthma Pathway", href: "https://www.chop.edu/clinical-pathway/asthma-emergent-care-clinical-pathway" },
+            source: chopAsthma,
             calculate: (weight) => {
                 const dose = weight < 20 ? 250 : 500;
                 const volume = dose / 250;
@@ -3003,11 +2920,11 @@ footer {
             indication: "Crupe de qualquer gravidade. Via oral é preferível quando possível; IV/IM se necessário.",
             presentation: "Exemplo calculado: 4 mg/mL; confirmar solução disponível.",
             dilution: "Não diluir para uso oral/IM; para IV, administrar conforme fabricante e protocolo.",
-            administration: "0,6 mg/kg em dose única (a CPS não define dose máxima).",
+            administration: "0,6 mg/kg em dose única; máximo 10 mg.",
             warning: "Não esperar resposta imediata em obstrução grave; associar adrenalina nebulizada e manejo de via aérea quando indicado.",
             tags: ["dexametasona", "crupe", "laringite", "estridor"],
             source: { label: "Canadian Paediatric Society", href: "https://cps.ca/documents/position/acute-management-of-croup" },
-            calculate: (weight) => bolus({ weight, points: [{ label: "Dose única", perKg: 0.6 }], concentration: 4, doseUnit: "mg" }),
+            calculate: (weight) => bolus({ weight, points: [{ label: "Dose única", perKg: 0.6, max: 10 }], concentration: 4, doseUnit: "mg" }),
         },
         {
             id: "adrenalina-nebulizada-crupe",
@@ -3017,8 +2934,8 @@ footer {
             indication: "Crupe moderado/grave com estridor em repouso ou deterioração, enquanto se prepara observação e via aérea de resgate.",
             presentation: "Adrenalina 1 mg/mL (1:1.000).",
             dilution: "Usar o volume calculado no nebulizador; completar com SF apenas se o dispositivo exigir volume operacional maior.",
-            administration: "0,5 mL/kg da solução 1 mg/mL; máximo 5 mL, por nebulização. A CPS (atualizada em 06/03/2026) usa 5 mL para qualquer idade e peso.",
-            warning: "Efeito é transitório. Observar recorrência por 2 a 4 h (CPS) e não agitar a criança; preparar equipe experiente se exaustão.",
+            administration: "0,5 mL/kg da solução 1 mg/mL; máximo 5 mL, por nebulização.",
+            warning: "Efeito é transitório. Observar recorrência por pelo menos 2-3 h e não agitar a criança; preparar equipe experiente se exaustão.",
             tags: ["adrenalina", "crupe", "estridor", "nebulização"],
             source: { label: "Canadian Paediatric Society", href: "https://cps.ca/documents/position/acute-management-of-croup" },
             calculate: (weight) => {
@@ -3037,7 +2954,7 @@ footer {
             administration: "2 mL/kg IV (0,2 g/kg) como abordagem inicial; reavaliar glicemia em 10-15 min e tratar recorrência.",
             warning: "Evitar SG 50% periférica na criança. O Excel propunha concentrações muito hipertônicas; esta versão prioriza SG 10%.",
             tags: ["glicose", "hipoglicemia", "SG10", "dextrose"],
-            source: { label: "Children's Health Queensland — CREDD", href: "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0030/180786/childrens-resuscitation-emergency-drug-dosage-26kg.pdf" },
+            source: qpecHypoglycaemia,
             calculate: (weight) => {
                 const volume = weight * 2;
                 return [{ label: "Bolus inicial", dose: `${fmt(weight * 0.2)} g`, doseAmount: weight * 0.2, volume: `${fmt(volume)} mL`, reverse: `${fmt(weight * 0.2, 6)} g ÷ 0,1 g/mL ≈ ${fmt(volume, 6)} mL; volume exibido ≈ ${fmt(volume, 3)} mL (0,2 g/kg)` }];
@@ -3051,11 +2968,11 @@ footer {
             indication: "Dose inicial de referência para hipocalcemia crítica ou estabilização de membrana na hipercalemia com alteração eletrocardiográfica.",
             presentation: "Gluconato 10% = 100 mg/mL do sal (≈9,3 mg/mL de cálcio elementar).",
             dilution: "Pode ser administrado sem diluição por acesso seguro ou diluído em SF/SG 5% para infusão controlada. Garantir compatibilidade.",
-            administration: "50 mg/kg do sal = 0,5 mL/kg da apresentação de 100 mg/mL por via IV/IO. Teto do serviço: 2 g do sal (20 mL da apresentação) por dose, não volume fixo nem volume final de infusão. Confirmar velocidade pelo protocolo da indicação e monitorizar o ECG continuamente.",
+            administration: "50 mg/kg do sal = 0,5 mL/kg IV/IO; máximo 3 g (30 mL). Na hipercalemia instável, administrar em 3-5 min; nas demais situações, seguir velocidade do protocolo e monitorização contínua.",
             warning: "Extravasamento causa lesão. Não misturar na mesma via com bicarbonato ou fosfato. PCR, intoxicação por bloqueador de canal de cálcio e hipermagnesemia exigem protocolo próprio; não extrapolar automaticamente esta dose.",
             tags: ["cálcio", "gluconato", "hipercalemia", "hipocalcemia"],
-            source: { label: "Sheffield Children’s NHS — hipercalemia pediátrica (teto de 20 mL por dose)", href: "https://www.sheffieldchildrens.nhs.uk/download/1020/fluid/63528/hyperkalaemia-guideline.pdf" },
-            calculate: (weight) => bolus({ weight, points: [{ label: "Dose inicial", perKg: 50, max: 2000 }], concentration: 100, doseUnit: "mg" }),
+            source: qpecCredd,
+            calculate: (weight) => bolus({ weight, points: [{ label: "Dose inicial", perKg: 50, max: 3000 }], concentration: 100, doseUnit: "mg" }),
         },
         {
             id: "bicarbonato",
@@ -3087,11 +3004,11 @@ footer {
             indication: "Reversão de depressão respiratória por opioide, sem atrasar ventilação com bolsa-válvula-máscara e suporte de via aérea.",
             presentation: "Exemplo calculado: 0,4 mg/mL; apresentações variam.",
             dilution: "Para titulação fina em dependência de opioide, diluir conforme protocolo e usar doses menores incrementais.",
-            administration: "Bula: dose inicial 0,01 mg/kg IV (IM ou SC se não houver acesso IV); sem resposta clínica, dose subsequente de 0,1 mg/kg. A CREDD usa 10 mcg/kg (0,01 mg/kg) a cada 2-3 min. A bula não define máximo pediátrico; esta folha limita cada dose a 2 mg, a maior dose inicial do adulto na mesma bula.",
+            administration: "Criança sem dependência conhecida: 0,1 mg/kg IV/IM/IN; máximo 2 mg por dose, repetir conforme resposta.",
             warning: "Em dependência crônica, iniciar 0,001-0,01 mg/kg e titular à ventilação para reduzir abstinência, dor e descarga simpática.",
             tags: ["naloxona", "opioide", "intoxicação", "depressão respiratória"],
-            source: { label: "DailyMed — naloxone (Hospira, rev. 03/2023) e CREDD", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b598c237-032d-4bb5-0e92-50eabd863dac" },
-            calculate: (weight) => bolus({ weight, points: [{ label: "Inicial (bula; CREDD)", perKg: 0.01, max: 2 }, { label: "Sem resposta (bula)", perKg: 0.1, max: 2 }], concentration: 0.4, doseUnit: "mg" }),
+            source: { label: "DailyMed — naloxone", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b598c237-032d-4bb5-0e92-50eabd863dac" },
+            calculate: (weight) => bolus({ weight, points: [{ label: "Sem dependência conhecida", perKg: 0.1, max: 2 }], concentration: 0.4, doseUnit: "mg" }),
         },
         {
             id: "emulsao-lipidica",
@@ -3256,42 +3173,24 @@ footer {
                 ? 1000 + (weight - 10) * 50
                 : 1500 + (weight - 20) * 20;
         const maintenanceDay = Math.min(hollidaySegarDay, 2400);
-        // A dose adulta (teto do PALS) depende do aparelho (AHA): bifásico conforme o fabricante
-        // (usual 120-200 J; se desconhecida, energia máxima do aparelho); monofásico 360 J.
-        // Sem teto, adolescentes > 50 kg recebiam valores acima da dose adulta bifásica (ex.: 60 kg → 240 J).
-        // Quando o teto se aplica, os dois tipos de aparelho são exibidos lado a lado.
-        const adultBiphasic = 200;
-        const adultMonophasic = 360;
-        const shockPair = (cap) => `${fmt(Math.min(weight * 2, cap))} J → ${fmt(Math.min(weight * 4, cap))} J`;
-        // Forma compacta com espaços inseparáveis: cada aparelho fica inteiro em uma linha do cartão
-        const shockPairCompact = (cap) => `${fmt(Math.min(weight * 2, cap))}→${fmt(Math.min(weight * 4, cap))} J`;
-        const shockCapped = weight * 4 > adultBiphasic;
-        const cardioversionCapped = weight * 2 > adultBiphasic;
-        const cardioversionInitialCapped = weight > adultBiphasic;
-        const cardioversionInitialRange = (cap) => `${fmt(Math.min(weight * 0.5, cap))}-${fmt(Math.min(weight, cap))} J`;
+        const firstShock = weight * 2;
+        const secondShock = weight * 4;
         const neonatalMaintenanceBlocked = ageMonths === undefined;
         return [
             {
                 label: "Desfibrilação",
-                value: shockCapped
-                    ? `Bifásico ${shockPairCompact(adultBiphasic)} · Monofásico ${shockPairCompact(adultMonophasic)}`
-                    : shockPair(adultBiphasic),
-                note: "Primeiro choque: 2 J/kg. Segundo: 4 J/kg. Subsequentes: ≥4 J/kg; máximo 10 J/kg ou dose adulta, o menor."
-                    + (shockCapped ? " Teto pela dose adulta do aparelho: bifásico conforme o fabricante (usual 120-200 J; se desconhecida, usar a energia máxima do aparelho); monofásico 360 J." : ""),
+                value: `${fmt(firstShock)} J → ${fmt(secondShock)} J`,
+                note: "Primeiro choque: 2 J/kg. Segundo: 4 J/kg. Subsequentes: ≥4 J/kg; máximo 10 J/kg ou dose adulta, o menor.",
             },
             {
                 label: "Cardioversão sincronizada",
-                value: cardioversionInitialCapped
-                    ? `Bifásico ${cardioversionInitialRange(adultBiphasic)} · Monofásico ${cardioversionInitialRange(adultMonophasic)}`
-                    : `${fmt(weight * 0.5)}-${fmt(weight)} J`,
-                note: cardioversionCapped
-                    ? `Se ineficaz: ${fmt(adultBiphasic)} J no bifásico (teto usual; seguir o fabricante) ou ${fmt(Math.min(weight * 2, adultMonophasic))} J no monofásico`
-                    : `Se ineficaz: ${fmt(weight * 2)} J`,
+                value: `${fmt(weight * 0.5)}-${fmt(weight)} J`,
+                note: `Se ineficaz: ${fmt(weight * 2)} J`,
             },
             {
                 label: "Cristaloide",
                 value: `${fmt(weight * 10)}-${fmt(weight * 20)} mL`,
-                note: "Reavaliar após cada alíquota. O PALS 2025 não define volume máximo por alíquota; em adolescentes de peso elevado, considerar o peso ideal e o volume usual do adulto do serviço",
+                note: "Reavaliar após cada alíquota",
             },
             {
                 label: "Manutenção basal",
@@ -3308,24 +3207,9 @@ footer {
         const ageYears = typeof ageMonths === "number" ? ageMonths / 12 : undefined;
         const roundToHalf = (value) => Math.round(value * 2) / 2;
         const ettByWeight = weight < 2 ? 2.5 : weight < 4 ? 3 : weight < 8 ? 3.5 : weight < 15 ? 4 : weight < 20 ? 4.5 : weight < 30 ? 5 : weight < 40 ? 5.5 : weight < 50 ? 6 : weight < 60 ? 6.5 : weight < 75 ? 7 : 7.5;
-        // PALS: as fórmulas por idade (idade/4 + 3,5 com cuff; idade/4 + 4 sem cuff) valem a partir de 2 anos.
-        // De 1 a < 2 anos: 3,5 com cuff / 4,0 sem cuff. Lactente < 1 ano: 3,0 com cuff / 3,5 sem cuff
-        // (menores seguem a tabela por peso). Idade não informada: estimativa por peso, como antes.
-        const ettCuffed = ageYears === undefined
-            ? ettByWeight
-            : ageYears >= 2
-                ? roundToHalf(Math.min(8, ageYears / 4 + 3.5))
-                : ageYears >= 1
-                    ? 3.5
-                    : Math.min(ettByWeight, 3);
-        // RN < 1 kg: tubo sem cuff 2,5 mm (NRP), e não "cuff + 0,5" = 3,0 mm.
-        const ettUncuffed = ageYears !== undefined && ageYears >= 2 ? roundToHalf(ageYears / 4 + 4) : weight < 1 ? 2.5 : ettCuffed + 0.5;
-        // RN/lactente ≤ 4,2 kg sem idade ≥ 1 ano: profundidade pela tabela de peso do NRP 8ª ed.
-        // (3 × DI superestima até 1,5 cm no prematuro extremo → risco de intubação seletiva).
-        const neonatalDepth = weight < 0.7 ? 5.5 : weight < 0.9 ? 6 : weight < 1.1 ? 6.5 : weight < 1.5 ? 7 : weight < 1.9 ? 7.5 : weight < 2.5 ? 8 : weight < 3.2 ? 8.5 : 9;
-        const depth = ageYears !== undefined && ageYears >= 1
-            ? ageYears / 2 + 12
-            : weight <= 4.2 ? neonatalDepth : ettByWeight * 3;
+        const ettCuffed = ageYears !== undefined && ageYears >= 1 ? roundToHalf(Math.min(8, ageYears / 4 + 3.5)) : ettByWeight;
+        const ettUncuffed = ageYears !== undefined && ageYears >= 1 ? roundToHalf(ageYears / 4 + 4) : ettCuffed + 0.5;
+        const depth = ageYears !== undefined && ageYears >= 1 ? ageYears / 2 + 12 : ettCuffed * 3;
         const blade = weight < 1.5 ? "00-0 reta" : weight < 4 ? "0 reta" : weight < 10 ? "1 reta" : weight < 25 ? "2 reta/curva" : "2-3 curva";
         const suction = weight < 5 ? "6-8 Fr" : weight < 15 ? "8-10 Fr" : weight < 30 ? "10-12 Fr" : "12-14 Fr";
         const supraglottic = weight < 5 ? "nº 1" : weight < 10 ? "nº 1,5" : weight < 20 ? "nº 2" : weight < 30 ? "nº 2,5" : weight < 50 ? "nº 3" : weight < 70 ? "nº 4" : "nº 5";
@@ -3460,16 +3344,11 @@ footer {
                 : ageMonths <= 120 ? "1–10 anos: PAS < 70 + 2 × idade em anos"
                     : "Acima de 10 anos: PAS < 90 mmHg" };
     }
-    const emergencyPrintStyles = ".vital-reference-panel { margin: 16px 0; padding: 18px 20px; border: 1px solid #617074; border-radius: 12px; background: #142027; color: #f5f7f8; }\n.vital-reference-panel h2 { margin: 0 0 8px; font-size: 20px; }\n.vital-reference-panel p { font-size: 12px; line-height: 1.45; margin: 7px 0; }\n.vital-reference-panel a { color: #e4bd78; }\n.vital-reference-panel table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.vital-reference-panel th,.vital-reference-panel td { padding: 8px; border: 1px solid #617074; text-align: left; }\n.vital-reference-panel th { background: #26373d; }\n.vital-reference-panel .vital-table-scroll { overflow-x: auto; }\n.emergency-print-document { display: none; }\n@media print {\n  @page { size: A4 landscape; margin: 8mm; }\n  html,body { background: #fff !important; color: #111 !important; }\n  body.folha-parada > :not(#emergency-print-document) { display: none !important; }\n  .emergency-print-document { display: block !important; color: #111 !important; background: #fff !important; font: 8pt/1.25 Arial,sans-serif !important; width: 100%; margin: 0; padding: 0; }\n  .emergency-print-document * { color: #111 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; max-height: none !important; }\n  .emergency-print-document h1 { font: bold 15pt/1.15 Arial,sans-serif !important; margin: 0 0 5px !important; }\n  .emergency-print-document h2 { font: bold 10pt/1.25 Arial,sans-serif !important; margin: 8px 0 4px !important; break-after: avoid; }\n  .emergency-print-document h3 { font: bold 8pt/1.25 Arial,sans-serif !important; margin: 0 0 3px !important; }\n  .emergency-print-document p { margin: 3px 0 !important; }\n  .emergency-print-document table { display: table !important; width: 100% !important; table-layout: fixed; border-collapse: collapse; margin: 4px 0 8px; font: inherit !important; }\n  .emergency-print-document thead { display: table-header-group !important; }\n  .emergency-print-document tbody { display: table-row-group !important; }\n  .emergency-print-document tr { display: table-row !important; break-inside: avoid; }\n  .emergency-print-document th,.emergency-print-document td { display: table-cell !important; border: .5pt solid #777 !important; padding: 4px 5px !important; min-width: 0 !important; text-align: left; vertical-align: top; overflow-wrap: anywhere; font: inherit !important; }\n  .emergency-print-document th { font-weight: bold !important; background: #ececec !important; }\n  .emergency-print-document .print-category th { background: #ddd !important; }\n  .emergency-print-document .print-category { break-after: avoid; }\n  .emergency-print-document .print-medications th:nth-child(1) { width: 18%; }\n  .emergency-print-document .print-medications th:nth-child(2) { width: 21%; }\n  .emergency-print-document .print-medications th:nth-child(3) { width: 21%; }\n  .emergency-print-document .print-medications th:nth-child(4) { width: 23%; }\n  .emergency-print-document .print-medications th:nth-child(5) { width: 17%; }\n  .emergency-print-document div,.emergency-print-document fieldset,.emergency-print-document label,.emergency-print-document aside { display: block !important; border: 0 !important; border-radius: 0 !important; margin: 2px 0 !important; padding: 0 !important; }\n  .emergency-print-document strong,.emergency-print-document small,.emergency-print-document code,.emergency-print-document span { font-size: inherit !important; line-height: inherit !important; }\n  .emergency-print-document .calculation-line > strong,.emergency-print-document .prepared-volume > strong,.emergency-print-document .stock-preparation-volume > strong { font-weight: bold !important; }\n  .emergency-print-document .calculation-line,.emergency-print-document .presentation-audit > div { border-bottom: .5pt solid #ccc !important; padding-bottom: 3px !important; margin-bottom: 4px !important; }\n  .emergency-print-document .calculation-line > span,.emergency-print-document .calculation-line > strong,.emergency-print-document small { display: block !important; }\n  .emergency-print-document .selected { font-weight: bold !important; }\n  .emergency-print-document .cell-label,.emergency-print-document input,.emergency-print-document button { display: none !important; }\n  .emergency-print-document details { display: block !important; border: 0 !important; margin: 2px 0 !important; padding: 0 !important; overflow: visible !important; }\n  .emergency-print-document summary { display: block !important; padding: 0 !important; font: inherit !important; font-weight: bold !important; }\n  .emergency-print-document summary::marker { content: \"\"; }\n  .emergency-print-document a { text-decoration: none; overflow-wrap: anywhere; }\n  .emergency-print-document .print-sources { padding-left: 20px; font-size: 7pt; }\n  .emergency-print-document .print-sources li { margin: 2px 0; overflow-wrap: anywhere; }\n  .emergency-print-document .vital-table-scroll { overflow: visible !important; }\n}\n@media print {\n  html.print-compact .emergency-print-document { font: 7.5pt/1.2 Arial,sans-serif !important; }\n  html.print-compact .emergency-print-document .print-medications th:nth-child(3),html.print-compact .emergency-print-document .print-medications td:nth-child(3) { display: none !important; }\n  html.print-compact .emergency-print-document .selected-presentation-note,html.print-compact .emergency-print-document .selected-presentation-note * { font: inherit !important; border: 0 !important; padding: 0 !important; margin: 0 0 2px !important; }\n  html.print-compact .emergency-print-document th,html.print-compact .emergency-print-document td { padding: 2px 4px !important; }\n  html.print-compact .emergency-print-document h3 { font-size: 7.5pt !important; }\n  html.print-compact .emergency-print-document .print-medications th:nth-child(1) { width: 17%; }\n  html.print-compact .emergency-print-document .print-medications th:nth-child(2) { width: 25%; }\n  html.print-compact .emergency-print-document .print-medications th:nth-child(4) { width: 38%; }\n  html.print-compact .emergency-print-document .print-medications th:nth-child(5) { width: 20%; }\n  html.print-compact .emergency-print-document .print-drug-row td:nth-child(1) p,html.print-compact .emergency-print-document .print-drug-row td:nth-child(1) a,html.print-compact .emergency-print-document .print-drug-row td:nth-child(1) sup { display: none !important; }\n  html.print-compact .emergency-print-document details,html.print-compact .emergency-print-document .presentation-audit,html.print-compact .emergency-print-document .print-sources,html.print-compact .emergency-print-document h2:has(+ .print-sources),html.print-compact .emergency-print-document .volume-context { display: none !important; }\n}\n";
+    const emergencyPrintStyles = ".vital-reference-panel { margin: 16px 0; padding: 18px 20px; border: 1px solid #617074; border-radius: 12px; background: #142027; color: #f5f7f8; }\n.vital-reference-panel h2 { margin: 0 0 8px; font-size: 20px; }\n.vital-reference-panel p { font-size: 12px; line-height: 1.45; margin: 7px 0; }\n.vital-reference-panel a { color: #e4bd78; }\n.vital-reference-panel table { width: 100%; border-collapse: collapse; font-size: 13px; }\n.vital-reference-panel th,.vital-reference-panel td { padding: 8px; border: 1px solid #617074; text-align: left; }\n.vital-reference-panel th { background: #26373d; }\n.vital-reference-panel .vital-table-scroll { overflow-x: auto; }\n.emergency-print-document { display: none; }\n@media print {\n  @page { size: A4 landscape; margin: 8mm; }\n  html,body { background: #fff !important; color: #111 !important; }\n  body.folha-parada > :not(#emergency-print-document) { display: none !important; }\n  .emergency-print-document { display: block !important; color: #111 !important; background: #fff !important; font: 8pt/1.25 Arial,sans-serif !important; width: 100%; margin: 0; padding: 0; }\n  .emergency-print-document * { color: #111 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; max-height: none !important; }\n  .emergency-print-document h1 { font: bold 15pt/1.15 Arial,sans-serif !important; margin: 0 0 5px !important; }\n  .emergency-print-document h2 { font: bold 10pt/1.25 Arial,sans-serif !important; margin: 8px 0 4px !important; break-after: avoid; }\n  .emergency-print-document h3 { font: bold 8pt/1.25 Arial,sans-serif !important; margin: 0 0 3px !important; }\n  .emergency-print-document p { margin: 3px 0 !important; }\n  .emergency-print-document table { display: table !important; width: 100% !important; table-layout: fixed; border-collapse: collapse; margin: 4px 0 8px; font: inherit !important; }\n  .emergency-print-document thead { display: table-header-group !important; }\n  .emergency-print-document tbody { display: table-row-group !important; }\n  .emergency-print-document tr { display: table-row !important; break-inside: avoid; }\n  .emergency-print-document th,.emergency-print-document td { display: table-cell !important; border: .5pt solid #777 !important; padding: 4px 5px !important; min-width: 0 !important; text-align: left; vertical-align: top; overflow-wrap: anywhere; font: inherit !important; }\n  .emergency-print-document th { font-weight: bold !important; background: #ececec !important; }\n  .emergency-print-document .print-category th { background: #ddd !important; }\n  .emergency-print-document .print-category { break-after: avoid; }\n  .emergency-print-document .print-medications th:nth-child(1) { width: 18%; }\n  .emergency-print-document .print-medications th:nth-child(2) { width: 21%; }\n  .emergency-print-document .print-medications th:nth-child(3) { width: 21%; }\n  .emergency-print-document .print-medications th:nth-child(4) { width: 23%; }\n  .emergency-print-document .print-medications th:nth-child(5) { width: 17%; }\n  .emergency-print-document div,.emergency-print-document fieldset,.emergency-print-document label,.emergency-print-document aside { display: block !important; border: 0 !important; border-radius: 0 !important; margin: 2px 0 !important; padding: 0 !important; }\n  .emergency-print-document strong,.emergency-print-document small,.emergency-print-document code,.emergency-print-document span { font-size: inherit !important; line-height: inherit !important; }\n  .emergency-print-document .calculation-line > strong,.emergency-print-document .prepared-volume > strong,.emergency-print-document .stock-preparation-volume > strong { font-weight: bold !important; }\n  .emergency-print-document .calculation-line,.emergency-print-document .presentation-audit > div { border-bottom: .5pt solid #ccc !important; padding-bottom: 3px !important; margin-bottom: 4px !important; }\n  .emergency-print-document .calculation-line > span,.emergency-print-document .calculation-line > strong,.emergency-print-document small { display: block !important; }\n  .emergency-print-document .selected { font-weight: bold !important; }\n  .emergency-print-document .cell-label,.emergency-print-document input,.emergency-print-document button { display: none !important; }\n  .emergency-print-document details { display: block !important; border: 0 !important; margin: 2px 0 !important; padding: 0 !important; overflow: visible !important; }\n  .emergency-print-document summary { display: block !important; padding: 0 !important; font: inherit !important; font-weight: bold !important; }\n  .emergency-print-document summary::marker { content: \"\"; }\n  .emergency-print-document a { text-decoration: none; overflow-wrap: anywhere; }\n  .emergency-print-document .print-sources { padding-left: 20px; font-size: 7pt; }\n  .emergency-print-document .print-sources li { margin: 2px 0; overflow-wrap: anywhere; }\n  .emergency-print-document .vital-table-scroll { overflow: visible !important; }\n}\n";
     const leadingPtNumber = (value) => {
         const match = value?.match(/^([\d]+(?:[.,][\d]+)?)/);
         return match ? Number(match[1].replace(",", ".")) : Number.NaN;
     };
-    // Volume de preparo, volume e vazão são conferidos separadamente: um valor operável não esconde outro abaixo de 0,1.
-    const lineBelowOperationalResolution = (line) => [line.stockPreparationVolume, line.volume, line.rate].some((value) => {
-        const amount = leadingPtNumber(value);
-        return amount > 0 && amount < 0.1;
-    });
     function escapeHtml(value) {
         return String(value ?? "")
             .replace(/&/g, "&amp;")
@@ -3779,7 +3658,7 @@ footer {
                 && !ceftriaxoneRiskCleared;
             const neonatalMedicationBlocked = ageMonths !== undefined && ageMonths < 1;
             const ageBlocked = missingRequiredAge || belowMinimumAge || ceftriaxoneSafetyBlocked || neonatalMedicationBlocked;
-            const lines = calculateForPresentation(item, weight, selectedPresentation, selectedDoseVariant, ageMonths);
+            const lines = calculateForPresentation(item, weight, selectedPresentation, selectedDoseVariant);
             let doseVariantHtml = "";
             if (item.doseVariants) {
                 doseVariantHtml =
@@ -3816,7 +3695,8 @@ footer {
             }
             else {
                 calcBodyHtml = lines.map((line, lineIndex) => {
-                    const belowOperationalResolution = lineBelowOperationalResolution(line);
+                    const operationalValue = leadingPtNumber(line.stockPreparationVolume ?? line.volume ?? line.rate);
+                    const belowOperationalResolution = operationalValue > 0 && operationalValue < 0.1;
                     const resolutionWarningId = "resolution-warning-" + item.id + "-" + lineIndex;
                     return ('<div class="calculation-line">' +
                         '<span>' + escapeHtml(line.label) + '</span>' +
@@ -4003,8 +3883,11 @@ footer {
                 const item = clinicalItems.find((i) => i.id === itemId);
                 const option = presentationOptions[itemId]?.[idx];
                 if (item && option) {
-                    const recalculated = calculateForPresentation(item, weight, idx, selectedDoseVariants[itemId], ageMonths);
-                    const belowResolution = recalculated.some(lineBelowOperationalResolution);
+                    const recalculated = calculateForPresentation(item, weight, idx, selectedDoseVariants[itemId]);
+                    const belowResolution = recalculated.some((line) => {
+                        const operational = leadingPtNumber(line.stockPreparationVolume ?? line.volume ?? line.rate);
+                        return operational > 0 && operational < 0.1;
+                    });
                     setAnnouncement("Apresentação de " + item.name + " alterada para " + option.label + ". Cálculo atualizado." + (belowResolution ? " Atenção: o volume ou a vazão ficou abaixo de 0,1 mL e exige preparo diluído validado." : ""));
                 }
                 renderMedicationsSection(weight, ageMonths, ceftriaxoneRiskCleared);
@@ -4018,8 +3901,11 @@ footer {
                 const item = clinicalItems.find((i) => i.id === itemId);
                 const variant = item?.doseVariants?.[idx];
                 if (item && variant) {
-                    const recalculated = calculateForPresentation(item, weight, selectedPresentations[itemId] ?? 0, idx, ageMonths);
-                    const belowResolution = recalculated.some(lineBelowOperationalResolution);
+                    const recalculated = calculateForPresentation(item, weight, selectedPresentations[itemId] ?? 0, idx);
+                    const belowResolution = recalculated.some((line) => {
+                        const operational = leadingPtNumber(line.stockPreparationVolume ?? line.volume ?? line.rate);
+                        return operational > 0 && operational < 0.1;
+                    });
                     setAnnouncement("Faixa de " + item.name + " alterada para " + variant.label + ". Cálculo atualizado." + (belowResolution ? " Atenção: o volume ou a vazão ficou abaixo de 0,1 mL e exige preparo diluído validado." : ""));
                 }
                 renderMedicationsSection(weight, ageMonths, ceftriaxoneRiskCleared);
@@ -4077,14 +3963,7 @@ footer {
             });
         }
         if (printBtn) {
-            printBtn.addEventListener("click", () => { document.documentElement.classList.remove("print-compact"); prepareEmergencyPrint(); window.print(); });
-        }
-        const compactPrintBtn = document.getElementById("btn-print-compact");
-        if (compactPrintBtn) {
-            compactPrintBtn.addEventListener("click", () => {
-                if (!patientSession.confirmedPatient) { alert("Confirme peso e idade do paciente antes de imprimir o resumo."); return; }
-                document.documentElement.classList.add("print-compact"); prepareEmergencyPrint(); window.print();
-            });
+            printBtn.addEventListener("click", () => { prepareEmergencyPrint(); window.print(); });
         }
         renderAll();
     });
@@ -4157,7 +4036,7 @@ footer {
     // Same-origin parent printing uses the same snapshot as the sheet's own button.
     window.getParadaPrintBundle = () => ({ html: '<section id="emergency-print-document" class="emergency-print-document">' + prepareEmergencyPrint() + '</section>', css: emergencyPrintStyles });
     window.addEventListener('beforeprint', prepareEmergencyPrint);
-    window.addEventListener('afterprint', () => { document.documentElement.classList.remove('print-compact'); const node = document.getElementById('emergency-print-document'); if (node)
+    window.addEventListener('afterprint', () => { const node = document.getElementById('emergency-print-document'); if (node)
         node.innerHTML = ''; });
 })();
 
