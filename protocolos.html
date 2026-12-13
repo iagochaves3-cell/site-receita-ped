@@ -96,13 +96,36 @@
     document.getElementById('cnt').textContent=visivel.length+' de '+DADOS.length+' protocolos';
   }
 
-  fetch('https://iagochaves3-cell.github.io/site-receitapediago/protocolos-lote1.json').then(function(r){
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    return r.json();
-  }).then(function(d){
-    DADOS=d;
-    document.getElementById('sub').textContent=d.length+' protocolos com fonte por item';
-    document.getElementById('ft').textContent='Gerado em 12/12/2026 · revisão clínica pendente · Receita PED';
+  var BASE='https://iagochaves3-cell.github.io/site-receitapediago/';
+  var required=["sepse-pediatrica","choque-septico-pediatrico","anafilaxia","parada-cardiorrespiratoria","estado-mal-epileptico","bronquiolite-viral-aguda","asma-exacerbacao","desidratacao","meningite-bacteriana","sepse-neonatal-precoce"];
+  function readJSON(file){
+    return fetch(BASE+file,{cache:'no-store'}).then(function(r){
+      if(!r.ok)throw new Error(file+': HTTP '+r.status);
+      return r.json();
+    });
+  }
+  readJSON('manifest.json').then(function(lotes){
+    if(!Array.isArray(lotes)||!lotes.length||new Set(lotes).size!==lotes.length||
+      !lotes.every(function(f){return typeof f==='string'&&/^protocolos-lote[0-9]+\.json$/.test(f);}))
+      throw new Error('Manifesto de protocolos inválido');
+    return Promise.all(lotes.map(readJSON));
+  }).then(function(blocos){
+    var vistos=new Set(), tudo=[];
+    blocos.forEach(function(b){
+      if(!Array.isArray(b))throw new Error('Lote inválido');
+      b.forEach(function(p){
+        if(!p||typeof p.id!=='string'||!p.id.trim()||typeof p.name!=='string'||!p.name.trim()||
+          vistos.has(p.id)||!Array.isArray(p.sources)||!p.sources.length||
+          !['keywords','care','alarms','avoid'].every(function(k){return p[k]==null||Array.isArray(p[k]);}))
+          throw new Error('Protocolo inválido ou duplicado');
+        vistos.add(p.id); tudo.push(p);
+      });
+    });
+    var ausentes=required.filter(function(id){return !vistos.has(id);});
+    if(ausentes.length)throw new Error('Importação incompleta: '+ausentes.join(', '));
+    DADOS=tudo;
+    document.getElementById('sub').textContent=DADOS.length+' protocolos com fonte por item · '+blocos.length+' lote(s)';
+    document.getElementById('ft').textContent='Dados: '+blocos.length+' lote(s) · revisão clínica pendente · Receita PED';
     render();
   }).catch(function(e){
     document.getElementById('sub').textContent='erro ao carregar';
