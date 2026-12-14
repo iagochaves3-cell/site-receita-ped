@@ -96,13 +96,26 @@
     document.getElementById('cnt').textContent=visivel.length+' de '+DADOS.length+' protocolos';
   }
 
-  fetch('https://iagochaves3-cell.github.io/site-receitapediago/protocolos-lote1.json').then(function(r){
-    if(!r.ok)throw new Error('HTTP '+r.status);
+  // lotes vem do manifest publicado no repo dos protocolos (a pagina soma todos)
+  var BASE='https://iagochaves3-cell.github.io/site-receitapediago/';
+  fetch(BASE+'manifest.json?v='+Date.now()).then(function(r){
+    if(!r.ok)throw new Error('manifest: HTTP '+r.status);
     return r.json();
-  }).then(function(d){
-    DADOS=d;
-    document.getElementById('sub').textContent=d.length+' protocolos com fonte por item';
-    document.getElementById('ft').textContent='Gerado em 12/12/2026 · revisão clínica pendente · Receita PED';
+  }).then(function(lotes){
+    return Promise.all(lotes.map(function(f){
+      return fetch(BASE+f+'?v='+Date.now()).then(function(r){
+        if(!r.ok)throw new Error(f+': HTTP '+r.status);
+        return r.json();
+      });
+    })).then(function(blocos){
+      var vistos={}, tudo=[];
+      blocos.forEach(function(b){ b.forEach(function(p){ if(!vistos[p.id]){vistos[p.id]=1; tudo.push(p);} }); });
+      return {lista:tudo, lotes:lotes.length};
+    });
+  }).then(function(res){
+    DADOS=res.lista;
+    document.getElementById('sub').textContent=DADOS.length+' protocolos com fonte por item · '+res.lotes+' lote(s)';
+    document.getElementById('ft').textContent='Dados: '+res.lotes+' lote(s) · revisão clínica pendente · Receita PED';
     render();
   }).catch(function(e){
     document.getElementById('sub').textContent='erro ao carregar';
