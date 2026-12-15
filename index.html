@@ -103,6 +103,30 @@ body>#pp-barra{padding-top:0!important}
  body{padding-top:54px!important}
 }
 @media print{#pp-barra{display:none!important}body{padding-top:0!important}}
+
+
+/* ===== pp-tema: camada visual do acervo pediatrico ===== */
+html{ -webkit-font-smoothing:antialiased }
+body{ text-rendering:optimizeLegibility }
+/* controles: so normaliza altura quando o site nao define um sistema proprio.
+   min-height e MINIMO: nunca reduz um controle ja desenhado maior. */
+/* controles: herdam a altura que o site desenhou.
+   So aplicamos um minimo de toque quando o campo nao tem altura propria. */
+button,input,select,textarea{
+  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,sans-serif !important;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible,
+button:focus-visible,a:focus-visible{ outline:2px solid currentColor !important; outline-offset:2px !important }
+button:disabled{ opacity:.5 !important; cursor:not-allowed !important }
+h1{ letter-spacing:-.025em; line-height:1.12 }
+h2{ letter-spacing:-.018em; line-height:1.2 }
+th{ text-align:left; font-weight:700 }
+th,td{ padding:8px 10px; vertical-align:top }
+@media print{
+  #pp-barra,nav[role=tablist]{ display:none !important }
+  body{ margin-top:0 !important }
+}
+/* ===== fim pp-tema ===== */
 </style>
 <div id="pp-barra" role="navigation" aria-label="Voltar ao painel">
   <button id="pp-voltar" type="button" title="Voltar ao Painel Pediátrico">
@@ -1042,32 +1066,7 @@ window.addEventListener('beforeprint',()=>{
  const host=$('parada-printout');
  const bundle=$('parada-frame')?.contentWindow?.getParadaPrintBundle?.();
  document.body.dataset.printMode='parada';host.hidden=false;
- host.innerHTML=bundle?'<style>'+bundle.css+'
-
-
-/* ===== pp-tema: camada visual do acervo pediatrico ===== */
-html{ -webkit-font-smoothing:antialiased }
-body{ text-rendering:optimizeLegibility }
-/* controles: so normaliza altura quando o site nao define um sistema proprio.
-   min-height e MINIMO: nunca reduz um controle ja desenhado maior. */
-/* controles: herdam a altura que o site desenhou.
-   So aplicamos um minimo de toque quando o campo nao tem altura propria. */
-button,input,select,textarea{
-  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,sans-serif !important;
-}
-input:focus-visible,select:focus-visible,textarea:focus-visible,
-button:focus-visible,a:focus-visible{ outline:2px solid currentColor !important; outline-offset:2px !important }
-button:disabled{ opacity:.5 !important; cursor:not-allowed !important }
-h1{ letter-spacing:-.025em; line-height:1.12 }
-h2{ letter-spacing:-.018em; line-height:1.2 }
-th{ text-align:left; font-weight:700 }
-th,td{ padding:8px 10px; vertical-align:top }
-@media print{
-  #pp-barra,nav[role=tablist]{ display:none !important }
-  body{ margin-top:0 !important }
-}
-/* ===== fim pp-tema ===== */
-</style>'+bundle.html:'<p>A folha ainda está carregando. Abra a Folha de Parada e confirme o paciente antes de imprimir.</p>';
+ host.innerHTML=bundle?'<style>'+bundle.css+'</style>'+bundle.html:'<p>A folha ainda está carregando. Abra a Folha de Parada e confirme o paciente antes de imprimir.</p>';
 });
 window.addEventListener('afterprint',()=>{const host=$('parada-printout');host.hidden=true;host.innerHTML='';delete document.body.dataset.printMode;});
 renderDxOptions();renderSources();
